@@ -36,7 +36,7 @@ The bundle so far:
 }
 ```
 
-The analyst doesn't have time so he just wants to block the url for all the users, it triggers an OpenC2 to block it via their web and ips firewalls.
+The analyst doesn't have time so he just wants to block the url for all the users, it triggers an OpenC2 to block it via their web and ips firewalls. He prays that nobody was compromised but he needs to go to sleep it was a tired day!
 
 ## Step 2
 The analyst has more time and he logs into his SIEM to investigate his web proxy logs and the email filter logs.
