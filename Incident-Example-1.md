@@ -1,6 +1,11 @@
+
 # Start of the incident
 
 A user reports a suspicious email that he has received to his SOC team.
+
+***
+The full JSON files are included in the data folder.
+
 
 ## Step 1
 
@@ -31,4 +36,32 @@ The bundle so far:
 }
 ```
 
-The analyst doesn't have time so he just wants to block the url for all the users, it triggers an OpenC2 to block it via their firewall.
+The analyst doesn't have time so he just wants to block the url for all the users, it triggers an OpenC2 to block it via their web and ips firewalls.
+
+## Step 2
+The analyst has more time and he logs into his SIEM to investigate his web proxy logs and the email filter logs.
+It discovers an horrendous fact, there are multiple users in his company that have visited that URL on the same domain.
+It therefore expand his bundle with observed-data with the url he could find.
+
+```
+        {
+            "type": "url",
+            "id": "url--364fe3e5-b1f4-5ba3-b951-ee5983b3538d",
+            "spec_version": "2.1",
+            "value": "http://officez365.microsoftz.com/login?user=paolo&tkn=1234&z=aaaaaaa"
+        },
+        {
+            "type": "observed-data",
+            "spec_version": "2.1",
+            "id": "observed-data--cf8eaa41-6f4c-482e-89b9-9cd2d6a83cb1",
+            "created_by_ref": "identity--987eeee1-413a-44ac-96cc-0a8acdcc2f2c",
+            "created": "2017-02-28T19:37:11.213Z",
+            "modified": "2017-02-28T19:37:11.213Z",
+            "first_observed": "2017-02-27T21:37:11.213Z",
+            "last_observed": "2017-02-27T21:37:11.213Z",
+            "number_observed": 1,
+            "object_refs": [
+                "url--364fe3e5-b1f4-5ba3-b951-ee5983b3538d"
+            ]
+        },
+```
