@@ -40,8 +40,10 @@ The analyst doesn't have time so he just wants to block the url for all the user
 
 ## Step 2
 The analyst has more time and he logs into his SIEM to investigate his web proxy logs and the email filter logs.
+The SIEM query is a simple search wildcard that for now can be expressed as a Sigma rule and/or a STIX pattern.
+This doesn't require any fancy Kestrel queries.
 It discovers an horrendous fact, there are multiple users in his company that have visited that URL on the same domain.
-It therefore expand his bundle with observed-data with the url he could find.
+It therefore expand his bundle with observed-data with the urls he could find. The observed data temporal span is what he found from his SIEM.
 
 ```
         {
@@ -51,17 +53,26 @@ It therefore expand his bundle with observed-data with the url he could find.
             "value": "http://officez365.microsoftz.com/login?user=paolo&tkn=1234&z=aaaaaaa"
         },
         {
+            "type": "url",
+            "id": "url--364fe3e5-b1f4-5ba3-b951-ee5983b3538e",
+            "spec_version": "2.1",
+            "value": "http://officez365.microsoftz.com/login?user=gianni&tkn=1234&z=aaaaaaa"
+        },
+.... more ....
+        {
             "type": "observed-data",
             "spec_version": "2.1",
             "id": "observed-data--cf8eaa41-6f4c-482e-89b9-9cd2d6a83cb1",
             "created_by_ref": "identity--987eeee1-413a-44ac-96cc-0a8acdcc2f2c",
             "created": "2017-02-28T19:37:11.213Z",
             "modified": "2017-02-28T19:37:11.213Z",
-            "first_observed": "2017-02-27T21:37:11.213Z",
-            "last_observed": "2017-02-27T21:37:11.213Z",
-            "number_observed": 1,
+            "first_observed": "2023-03-10T21:37:11.213Z",
+            "last_observed": "2023-03-20T21:37:11.213Z",
+            "number_observed": 10,
             "object_refs": [
-                "url--364fe3e5-b1f4-5ba3-b951-ee5983b3538d"
+                "url--364fe3e5-b1f4-5ba3-b951-ee5983b3538d",
+                "url--364fe3e5-b1f4-5ba3-b951-ee5983b3538e",
+.... more ....
             ]
         },
 ```
