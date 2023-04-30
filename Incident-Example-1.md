@@ -94,4 +94,45 @@ The observed data temporal span is what he found from his SIEM. I also update my
         }
 ```
 
-Okay I am still uncomfortable because my users have visited those websites, but I am very tired I will continue tomorrow
+Okay I am still uncomfortable because my users have visited those websites, but I am very tired I will continue tomorrow...
+
+## Step 3
+Alright, I am now in panic mode, I want to know more about this phishing attempt.
+
+In particular:
+* can I find some confirmation from OSINT sources, yay I can use OsThreat TI DB ?
+* can I extract more behaviour/artifcats from sandboxes like Joe/Cuckoo?
+* can I find more artifacts internally from my users?
+
+First of all I want to see if the URL has been observed by other parties, oh no doesn't look like so.
+But the domain (which is quite new) it was reported as malicious by somebody else.
+This is good I can keep track of this fact by adding a sighting:
+
+'''
+        {
+            "type": "sighting",
+            "spec_version": "2.1",
+            "id": "sighting--779c4ae8-e134-4180-baa4-03141095d971",
+            "created_by_ref": "identity--987eeee1-413a-44ac-96cc-0a8acdcc2f2c",
+            "created": "2017-02-28T19:37:11.213Z",
+            "modified": "2017-02-28T19:37:11.213Z",
+            "first_seen": "2017-02-28T19:07:24.856Z",
+            "last_seen": "2017-02-28T19:07:24.857Z",
+            "count": 10,
+            "sighting_of_ref": "domain--ae560258-a5cb-4be8-8f05-013d6712295f",
+            "observed_data_refs": [
+                "observed-data--cf8eaa41-6f4c-482e-89b9-9cd2d6a83cb1",
+            ],
+            "where_sighted_refs": [
+                "identity--987eeee1-413a-44ac-96cc-0a8acdcc2f2c"
+            ]
+        },
+'''
+
+Notice that the *domain--ae560258-a5cb-4be8-8f05-013d6712295f* is the SDO on the Feed (which is not in my bundle).
+
+Note that sighting of ref:
+
+An ID reference to the SDO that was sighted (e.g., Indicator or Malware).
+For example, if this is a Sighting of an Indicator, that Indicator’s ID would be the value of this property.
+This property MUST reference only an SDO or a Custom Object.
