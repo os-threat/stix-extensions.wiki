@@ -108,7 +108,7 @@ First of all I want to see if the URL has been observed by other parties, oh no 
 But the domain (which is quite new) it was reported as malicious by somebody else.
 This is good I can keep track of this fact by adding a sighting:
 
-'''
+```
         {
             "type": "sighting",
             "spec_version": "2.1",
@@ -127,9 +127,13 @@ This is good I can keep track of this fact by adding a sighting:
                 "identity--987eeee1-413a-44ac-96cc-0a8acdcc2f2c"
             ]
         },
-'''
+```
 
-Notice that the *domain--ae560258-a5cb-4be8-8f05-013d6712295f* is the SDO on the Feed (which is not in my bundle).
+Notice that the **domain--ae560258-a5cb-4be8-8f05-013d6712295f** is the SDO from the Feed XYZ of Public Threat Database and therefore is not local to my instance.
+
+I think is also time to:
+* report the original email to extract more potential info
+* enrich the domain with external data feeds
 
 Note that sighting of ref:
 
