@@ -110,6 +110,23 @@ This is good I can keep track of this fact by adding a sighting:
 
 ```
         {
+            "type": "observed-data",
+            "spec_version": "2.1",
+            "id": "observed-data--cf8eaa41-6f4c-482e-89b9-9cd2d6a83cb1",
+            "created_by_ref": "identity--987eeee1-413a-44ac-96cc-0a8acdcc2f2c",
+            "created": "2017-02-28T19:37:11.213Z",
+            "modified": "2017-02-28T19:37:11.213Z",
+            "first_observed": "2023-03-10T21:37:11.213Z",
+            "last_observed": "2023-03-20T21:37:11.213Z",
+            "number_observed": 10,
+            "object_refs": [
+                "url--364fe3e5-b1f4-5ba3-b951-ee5983b3538d",
+                "url--364fe3e5-b1f4-5ba3-b951-ee5983b3538e",
+                "domain--ae560258-a5cb-4be8-8f05-013d67122fff"
+.... more ....
+            ]
+        }
+        {
             "type": "sighting",
             "spec_version": "2.1",
             "id": "sighting--779c4ae8-e134-4180-baa4-03141095d971",
@@ -128,8 +145,8 @@ This is good I can keep track of this fact by adding a sighting:
             ]
         },
 ```
-
-Notice that the **domain--ae560258-a5cb-4be8-8f05-013d6712295f** is the SDO from the Feed XYZ of Public Threat Database and therefore is not local to my instance.
+Therefore I add the domain itself into my local observed data first, then
+notice that the **domain--ae560258-a5cb-4be8-8f05-013d6712295f** is the SDO from the Feed XYZ of Public Threat Database (not my local one domain--ae560258-a5cb-4be8-8f05-013d67122fff).
 
 I think is also time to:
 * report the original email to extract more potential info
@@ -140,3 +157,7 @@ Note that sighting of ref:
 An ID reference to the SDO that was sighted (e.g., Indicator or Malware).
 For example, if this is a Sighting of an Indicator, that Indicator’s ID would be the value of this property.
 This property MUST reference only an SDO or a Custom Object.
+
+## Step 4
+
+Modelling email and domain extraction ...
