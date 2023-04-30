@@ -24,10 +24,10 @@ The bundle so far:
             "id": "indicator--d81f86b9-975b-4c0b-875e-810c5ad45a4f",
             "created": "2014-06-29T13:49:37.079Z",
             "modified": "2014-06-29T13:49:37.079Z",
-            "name": "Malicious site hosting downloader",
-            "description": "This organized threat actor group operates to create profit from all types of crime.",
+            "name": "Malicious phishing page",
+            "description": "This webpage was delivered via email",
             "indicator_types": [
-                "malicious-activity"
+                "suspicious-activity"
             ],
             "pattern": "[url:value = 'http://officez365.microsoftz.com/login?user=paolo&tkn=1234&z=aaaaaaa']",
             "pattern_type": "stix",
@@ -40,10 +40,12 @@ The analyst doesn't have time so he just wants to block the url for all the user
 
 ## Step 2
 The analyst has more time and he logs into his SIEM to investigate his web proxy logs and the email filter logs.
-The SIEM query is a simple search wildcard that for now can be expressed as a Sigma rule and/or a STIX pattern.
-This doesn't require any fancy Kestrel queries.
-It discovers an horrendous fact, there are multiple users in his company that have visited that URL on the same domain.
-It therefore expand his bundle with observed-data with the urls he could find. The observed data temporal span is what he found from his SIEM.
+The SIEM query is a simple search wildcard that for now can be expressed as a Sigma rule and/or a STIX pattern - I don't need any fancy Kestrel queries for now.
+
+It discovers an horrendous fact, there are multiple users in his company that have visited that URL on the same domain from 2 weeks ago!
+It therefore expand his bundle with observed-data with the urls he could find. 
+
+The observed data temporal span is what he found from his SIEM. I also update my indicator to either catch the specific domain or the specific URL parameters because I believe there is a pattern there.
 
 ```
         {
@@ -75,4 +77,21 @@ It therefore expand his bundle with observed-data with the urls he could find. T
 .... more ....
             ]
         },
+        {
+            "type": "indicator",
+            "spec_version": "2.1",
+            "id": "indicator--d81f86b9-975b-4c0b-875e-810c5ad45a4f",
+            "created": "2014-06-29T13:49:37.079Z",
+            "modified": "2014-06-29T13:49:37.079Z",
+            "name": "Malicious url with phishing",
+            "description": "A suspicious phishing webpage",
+            "indicator_types": [
+                "suspicious-activity"
+            ],
+            "pattern": "[url:value LIKE 'http://%/login?user=%&tkn=%&z=%'] OR [domain:value = 'officez365.microsoftz.com']",
+            "pattern_type": "stix",
+            "valid_from": "2014-06-29T13:49:37.079Z"
+        }
 ```
+
+Okay I am still uncomfortable because my users have visited those websites, but I am very tired I will continue tomorrow
