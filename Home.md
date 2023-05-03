@@ -21,26 +21,11 @@ This is a similar framework from SANS.
 The two standards are compatible with each other.
 
 ![mapping](https://cdn-cybersecurity.att.com/blog-content/incident-response-steps-comparison-guide-framework-side-by-side-differences.jpg)
-### Preparation
-We don't real this for now.
 
-### Detection
-A user reports a suspicious email that he has received to his SOC team.
-This is the triggering event, an observation.
-We will describe here 4 types of evidence:
-1. sighting of an IOC from a public feed
-2. additional context data build from an enrichment from OSINT
-3. additional data discovered internally through a hunt (Kestrel, Sigma etc)
-4. looking at a pattern of events TTP to see if that is a known reported (Indicator of behaviour, Attackflow type of stuff)
+## OODA standard
+This is also a popular framework in cyber.
 
-### Analysis
-Determination of true positive, false positive, not enough evidence.
-
-### Containment, Eradication and Recovery
-Mitigations and recovery
-
-### Post Incident Activity
-Clean up the evidence, report the findings (dissemination).
+![ooda](https://activecyber.net/wp-content/uploads/2014/11/ooda-loop-630.jpg)
 
 ## Incident examples
 
