@@ -161,6 +161,7 @@ This is good I can keep track of this fact by adding a sighting:
 ```
 Therefore I add the domain itself into my local observed data first, then
 notice that the **domain--ae560258-a5cb-4be8-8f05-013d6712295f** is the SDO from the Feed XYZ of Public Threat Database (not my local one domain--ae560258-a5cb-4be8-8f05-013d67122fff).
+We have shown what we call the **Enrichment of Type 1.**
 
 I think is also time to:
 * report the original email to extract more potential info
