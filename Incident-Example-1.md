@@ -1,14 +1,8 @@
-
-# Start of the incident
-## Incident steps
-We adopt the NIST framework for incident response.
-
-### Preparation
-We don't real this for now.
+# Incident phases
 
 ### Detection
-A user reports a suspicious email that he has received to his SOC team.
-This is the triggering event, an observation.
+Triggering event: A user reports a suspicious email -the observation - that he has received to his SOC team.
+
 We will describe here 4 types of evidence:
 1. sighting of an IOC from a public feed
 2. additional context data build from an enrichment from OSINT
@@ -19,10 +13,10 @@ We will describe here 4 types of evidence:
 Determination of true positive, false positive, not enough evidence.
 
 ### Containment, Eradication and Recovery
-Mitigations and recovery
+This actions are implemented in STIX via CACAO or COA actions.
 
 ### Post Incident Activity
-Clean up the evidence, report the findings (dissemination).
+We are particularly focusing on choosing the data to retain and report the findings (dissemination).
 
 ***
 The full JSON files are included in the data folder.
