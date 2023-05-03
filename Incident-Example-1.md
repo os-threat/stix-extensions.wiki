@@ -1,11 +1,31 @@
 
 # Start of the incident
+## Incident steps
+We adopt the NIST framework for incident response.
 
+### Preparation
+We don't real this for now.
+
+### Detection
 A user reports a suspicious email that he has received to his SOC team.
+This is the triggering event, an observation.
+We will describe here 4 types of evidence:
+1. sighting of an IOC from a public feed
+2. additional context data build from an enrichment from OSINT
+3. additional data discovered internally through a hunt (Kestrel, Sigma etc)
+4. looking at a pattern of events TTP to see if that is a known reported (Indicator of behaviour, Attackflow type of stuff)
+
+### Analysis
+Determination of true positive, false positive, not enough evidence.
+
+### Containment, Eradication and Recovery
+Mitigations and recovery
+
+### Post Incident Activity
+Clean up the evidence, report the findings (dissemination).
 
 ***
 The full JSON files are included in the data folder.
-
 
 ## Step 1
 
