@@ -2,6 +2,7 @@
 
 We are working on an extension schema to define enrichments from incidents.
 The incident, events, tasks and impact objects are defined as extensions [here](https://github.com/dod-cyber-crime-center/cti-stix-common-objects/tree/incident_rework/extension-definition-specifications) which is a work in progress.
+Each task can be assigned to a phase of one of those 2 frameworks.
 
 # Incident Response Standards
 
