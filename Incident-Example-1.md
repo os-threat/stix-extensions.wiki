@@ -13,7 +13,7 @@ We will describe here 4 types of evidence:
 Determination of true positive, false positive, not enough evidence.
 
 ### Containment, Eradication and Recovery
-This actions are implemented in STIX via CACAO or COA actions.
+This actions are implemented in STIX via: CACAO playbooks, COA objects or OpenC2 actions.
 
 ### Post Incident Activity
 We are particularly focusing on choosing the data to retain and report the findings (dissemination).
