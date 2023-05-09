@@ -179,31 +179,73 @@ I then decide what to include in the email making sure I don't leak my own priva
 
 ```
 [
-  {      
-    "type": "email-addr",      
-    "spec_version": "2.1",      
-    "id": "email-addr--98f25ea8-d6ef-51e9-8fce-6a29236436ed",      
-    "value": "jdoe@example.com",      
-    "display_name": "John Doe"      
-  },
-  {      
-    "type": "email-addr",      
-    "spec_version": "2.1",      
-    "id": "email-addr--e4ee5301-b52d-59cd-a8fa-7630838c7194",      
-    "value": "mary@example.com",      
-    "display_name": "Mary Smith"      
-  },  
-  {
-    "type": "email-message",      
-    "spec_version": "2.1",      
-    "id": "email-message--72b7698f-10c2-565a-a2a6-b4996a2f2265",      
-    "from_ref": "email-addr--98f25ea8-d6ef-51e9-8fce-6a29236436ed",      
-    "to_refs": ["email-addr--e4ee5301-b52d-59cd-a8fa-7630838c7194"],      
-    "is_multipart": false,      
-    "date": "1997-11-21T15:55:06.000Z",      
-    "subject": "Conference Info"
-  }
+    {      
+      "type": "email-addr",      
+      "spec_version": "2.1",      
+      "id": "email-addr--98f25ea8-d6ef-51e9-8fce-6a29236436ed",      
+      "value": "automated@officez365.microsoftz.com",      
+      "display_name": "Microsoft Support"      
+    },
+    {      
+      "type": "email-addr",      
+      "spec_version": "2.1",      
+      "id": "email-addr--e4ee5301-b52d-59cd-a8fa-7630838c7194",      
+      "value": "mary@contoso.com",      
+      "display_name": "Mary Smith"      
+    },  
+    {
+      "type": "email-message",      
+      "spec_version": "2.1",      
+      "id": "email-message--72b7698f-10c2-565a-a2a6-b4996a2f2265",      
+      "from_ref": "email-addr--98f25ea8-d6ef-51e9-8fce-6a29236436ed",      
+      "to_refs": ["email-addr--e4ee5301-b52d-59cd-a8fa-7630838c7194"],      
+      "is_multipart": false,      
+      "date": "1997-11-21T15:55:06.000Z",      
+      "subject": "Password Expiration Warning",
+      "body": "Please change your password for Office 365",
+      "additional_header_fields": {
+        "Reply-To": [
+          "admin@microsft.support.com",
+          "help@microsft.support.com"
+        ],
+        "Content-Disposition": "inline",
+        "X-Mailer": "Mutt/1.5.23",
+        "X-Originating-IP": "198.51.100.3"
+      }
+    }
+  ]
+```
+
+I then run the originating IP with my domain tools to reverse lookup the domain, to find this new evidence _(question should this be considered at par of a Kestra Hunt or Sigma??)_:
+```
+[
+    {
+        "type": "domain-name",
+        "spec_version": "2.1",
+        "id": "domain-name--3c10e93f-798e-5a26-a0c1-08156efab7f5",
+        "value": "commerce.plaza.com"
+      }
+      ,
+      {
+        "type": "ipv4-addr",
+        "spec_version": "2.1",
+        "id": "ipv4-addr--ff26c055-6336-5bc5-b98d-13d6226742dd",
+        "value": "198.51.100.3"
+      }
+      ,
+      {
+       "type": "relationship",
+       "spec_version": "2.1",
+       "id": "relationship--ecca811f-f6ce-4c46-86c6-1ea1b1d58a0a",
+       "created": "2018-11-23T08:17:27.000Z",
+       "modified": "2018-11-23T08:17:27.000Z",
+       "relationship_type": "resolves-to",
+       "source_ref": "domain-name--3c10e93f-798e-5a26-a0c1-08156efab7f5",
+       "target_ref": "ipv4-addr--ff26c055-6336-5bc5-b98d-13d6226742dd"
+      }
+
 ]
 ```
 
-I can see that the sender and the sender IP correlate with ....
+I then run the domain with OTX threat feeds to discover that is associated to a compromised host and runs various phishing campaigns.
+
