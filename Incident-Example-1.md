@@ -303,7 +303,7 @@ Maybe we were lucky this time no ransomware was released but a good quantity of 
 
 We then add the following findings from our threat hunt:
 
-...
+```
 [
 {
     "type": "threat-actor",
@@ -416,13 +416,14 @@ We then add the following findings from our threat hunt:
     "target_ref": "identity--1621d4d4-b67d-41e3-9670-f01faf20d111"
 }
 ]
-
-...
+```
 
 We don't know exactly who is the threat actor but we start to build a profile.
 The malware we discovered is a good example of **evidence type 3**.
 
-## Step 5
+## Step 6
 
-In progress...
+We know want to try to identify who is the attacker based on the techniques used. We start to have a good idea.
+
+....
 
