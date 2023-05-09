@@ -248,4 +248,62 @@ I then run the originating IP with my domain tools to reverse lookup the domain,
 ```
 
 I then run the domain with OTX threat feeds to discover that is associated to a compromised host and runs various phishing campaigns.
+```
+[
+    {
+        "type": "campaign",
+        "spec_version": "2.1",
+        "id": "campaign--1d8897a7-fdc2-4e59-afc9-becbe04df727",
+        "created": "2022-08-08T15:50:10.983Z",
+        "modified": "2022-08-08T15:50:10.983Z",
+        "name": "Operation Stingray",
+        "description": "A phishing campaign to harvest Office365 creds",
+        "aliases": [
+            "AAB"
+        ],
+        "first_seen": "2022-02-07T19:45:32.126Z",
+        "objective": "Spearphish Hospital IT"
+    },
+    {
+        "type":"infrastructure",
+        "spec_version": "2.1",
+        "id":"infrastructure--38c47d93-d984-4fd9-b87b-d69d0841628d",
+        "created":"2016-05-07T11:22:30.000Z",
+        "modified":"2016-05-07T11:22:30.000Z",
+        "name":"Spoofed Emailer",
+        "infrastructure_types": ["mail"]
+        },
+    {
+        "type": "relationship",
+        "spec_version": "2.1",
+        "id": "relationship--7aebe2f0-28d6-48a2-9c3e-b0aaa60266ed",
+        "created": "2016-05-09T08:17:27.000Z",
+        "modified": "2016-05-09T08:17:27.000Z",
+        "relationship_type": "uses",
+        "source_ref": "campaign--1d8897a7-fdc2-4e59-afc9-becbe04df727",
+        "target_ref": "infrastructure--38c47d93-d984-4fd9-b87b-d69d0841628d"
+
+    }
+]
+```
+
+Therefore the new objects including the campaign and the infrastructure are a good example of **evidence type 2**.
+
+## Step 5
+
+Okay now we want to discover what the threat actor was doing with those stolen Office credentials.
+We run our playbooks based on Kestrel and Sigma signatures specifically on the user accounts that have fallen for it.
+The threat hung is exciting and we leverage multiple source from our EDR telemetry, UEBA products and DLP signals.
+We are not surprised at all to discover that:
+* the attackers would deploy a set of trojans and RATS via Microsoft Teams chat
+* the attacker will infect other users by infecting legitimate corporate files
+* the attacker would exfiltrate more credentials
+* the attacker would then exfiltrate sensitive data 
+Maybe we were lucky this time no ransomware was released but a good quantity of corporate data was leaked.
+
+We then add the following findings from our threat hunt:
+
+...
+
+
 
