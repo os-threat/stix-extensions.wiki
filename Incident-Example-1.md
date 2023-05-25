@@ -549,7 +549,13 @@ I might then tidy up things all nicely with an intrusion-set object, like this
 ...
 ```
 
-I can finally decide to publish this new stix bundle somewhere.
+I am finally determined to publish this polished threat report into a sharing platform... but now how to proceed?
+
+## Final Step Generating the Report
+
+We now want to generate a Report object where we can explain the 4 types of evidences that we used.
+
+_**BRETT PROPOSAL HERE**_
 
 
 
