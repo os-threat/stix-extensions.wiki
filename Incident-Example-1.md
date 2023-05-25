@@ -423,7 +423,135 @@ The malware we discovered is a good example of **evidence type 3**.
 
 ## Step 6
 
-We know want to try to identify who is the attacker based on the techniques used. We start to have a good idea.
+We know want to try to identify who is the attacker based on the techniques used. We isolated the TTP of this specific attack.
 
-....
+An example of some of them is below:
+
+```
+...
+{
+    "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+    "description": "Adversaries may search local system sources, such as file systems or local databases, to find files of interest and sensitive data prior to Exfiltration.\n\nAdversaries may do this using a [Command and Scripting Interpreter](https://attack.mitre.org/techniques/T1059), such as [cmd](https://attack.mitre.org/software/S0106), which has functionality to interact with the file system to gather information. Some adversaries may also use [Automated Collection](https://attack.mitre.org/techniques/T1119) on the local system.\n",
+    "external_references": [
+        {
+            "external_id": "T1005",
+            "source_name": "mitre-attack",
+            "url": "https://attack.mitre.org/techniques/T1005"
+        }
+    ],
+    "id": "attack-pattern--3c4a2599-71ee-4405-ba1e-0e28414b4bc5",
+    "kill_chain_phases": [
+        {
+            "kill_chain_name": "mitre-attack",
+            "phase_name": "collection"
+        }
+    ],
+    "name": "T1005: Data from Local System",
+    "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+    ],
+    "type": "attack-pattern",
+    "x_mitre_data_sources": [
+        "Command: Command Execution",
+        "File: File Access"
+    ],
+    "x_mitre_detection": "Monitor processes and command-line arguments for actions that could be taken to collect files from a system. Remote access tools with built-in features may interact directly with the Windows API to gather data. Data may also be acquired through Windows system management tools such as [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) and [PowerShell](https://attack.mitre.org/techniques/T1059/001).",
+    "x_mitre_is_subtechnique": false,
+    "x_mitre_platforms": [
+        "Linux",
+        "Windows",
+        "macOS"
+    ],
+    "x_mitre_system_requirements": [
+        "Privileges to access certain files and directories"
+    ],
+    "x_mitre_version": "1.2"
+},
+{
+    "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+    "description": "Adversaries may maliciously modify components of a victim environment in order to hinder or disable defensive mechanisms. This not only involves impairing preventative defenses, such as firewalls and anti-virus, but also detection capabilities that defenders can use to audit activity and identify malicious behavior. This may also span both native defenses as well as supplemental capabilities installed by users and administrators.\n\nAdversaries could also target event aggregation and analysis mechanisms, or otherwise disrupt these procedures by altering other system components.",
+    "external_references": [
+        {
+            "external_id": "T1562",
+            "source_name": "mitre-attack",
+            "url": "https://attack.mitre.org/techniques/T1562"
+        }
+    ],
+    "id": "attack-pattern--3d333250-30e4-4a82-9edc-756c68afc529",
+    "kill_chain_phases": [
+        {
+            "kill_chain_name": "lockheed",
+            "phase_name": "installation"
+        },
+        {
+            "kill_chain_name": "mitre-attack",
+            "phase_name": "defense-evasion"
+        }
+    ],
+    "modified": "2022-07-18T20:10:42.738Z",
+    "name": "T1562: Impair Defenses",
+    "object_marking_refs": [
+        "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+    ],
+    "type": "attack-pattern",
+    "x_mitre_detection": "Monitor processes and command-line arguments to see if security tools or logging services are killed or stop running. Monitor Registry edits for modifications to services and startup programs that correspond to security tools.  Lack of log events may be suspicious.\n\nMonitor environment variables and APIs that can be leveraged to disable security measures.",
+    "x_mitre_is_subtechnique": false,
+    "x_mitre_permissions_required": [
+        "Administrator",
+        "User"
+    ],
+    "x_mitre_platforms": [
+        "Containers",
+        "IaaS",
+        "Linux",
+        "Office 365",
+        "Windows",
+        "macOS"
+    ],
+    "x_mitre_version": "1.1"
+},
+...
+```
+
+I might then tidy up things all nicely with an intrusion-set object, like this
+
+```
+        {
+            "type": "intrusion-set",
+            "spec_version": "2.1",
+            "id": "intrusion-set--ed69450a-f067-4b51-9ba2-c4616b9a6713",
+            "name": "APT XXX",
+            "description": "An actor that targets specifically Office365 via phishing",
+            "aliases": [
+                "Bran-teaser"
+            ],
+            "first_seen": "2016-01-08T12:50:40.123Z",
+            "goals": [
+                "Steal credentials",
+                "Steal intellectual property"
+            ],
+            "resource_level": "government",
+            "secondary_motivations": [
+                "dominance"
+            ]
+        },
+...
+        {
+            "type": "relationship",
+            "spec_version": "2.1",
+            "id": "relationship--554e3341-d7b1-4b3c-a522-28ef52fbb49b",
+            "created": "2020-02-29T17:41:44.939Z",
+            "modified": "2020-02-29T17:41:44.939Z",
+            "relationship_type": "targets",
+            "source_ref": "intrusion-set--ed69450a-f067-4b51-9ba2-c4616b9a6713",
+            "target_ref": "attack-pattern--3d333250-30e4-4a82-9edc-756c68afc529"
+        },
+...
+```
+
+I can finally decide to publish this new stix bundle somewhere.
+
+
+
+
 
