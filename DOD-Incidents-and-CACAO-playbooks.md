@@ -1,6 +1,10 @@
 We are referring to the current proposal from the DOD schema [here](https://github.com/dod-cyber-crime-center/cti-stix-common-objects/tree/incident_rework/extension-definition-specifications/incident-core).
 An incident sample activity [here](https://github.com/dod-cyber-crime-center/cti-stix-common-objects/blob/incident_rework/extension-definition-specifications/incident-core/examples/incident_sample_activity.json).
 
+There are a lot of overlaps in functionality between the incident response model and the workflow of CACAO playbook model. 
+One would say that the incident response should be a super set of the workflow model but in any case we should reduce the data structures between the two to provide a better integration and modelling capabilities.
+
+Following some suggestions.
 
 # Triggering a CACAO playbook
 
@@ -56,5 +60,70 @@ A few comments:
         },
 
 ```
+
+## Activity Entry
+A list of activities tied to this incident. Each activity-entry MUST reference either a Task or Event. This list MUST not contain cycles.
+
+Property Name | Type | Description
+-- | -- | --
+activity_ref (required) | identifier | The identity of the event or task that is described by this entry. Within an Incident this MUST reference either a Task or Identity.When used within a Task this MUST only reference other Task objects. When used within a Event this MUST only reference other Event objects.
+next_steps (optional) | list of type activity-sequence-entry | A list of activity sequences that describes how the activities that compose the parent object flow into each other.
+
+This is confusing because in CACAO the next_step properties, does not indicate sequentiality but:  A parallel step MUST execute all workflow steps that are part of the next_steps property before this step can be considered complete and the workflow logic moves on.
+
+Therefore if we want to decide in our case:
+* it his a parallel activity?
+* are next steps ALL required to complete or are all optional?
+* on_completion: I am guessing this is the equivalent of result_ref?
+
+```
+"step--46c1d6e1-874e-4588-b2a4-16d31634372c": {
+
+  "type": "parallel",
+
+  "next_steps": [
+
+    "step--9afbcb12-8f82-4d35-ba70-f755b83725e1",
+
+    "step--b4161d26-1c8d-4f19-b82f-aad144de4828"
+
+  ],
+
+  "on_completion": "step--44924d92-58c9-4fcc-9435-6fb651dbbddd"
+
+}
+```
+
+## Activity Sequence
+
+Activity sequences entries stored references to a subsequent step for an activity entry. As these are always stored in an array of steps within an array of activity entries validation rules for step_ref MUST be performed against the entire array of activity entries.
+
+Property Name | Type | Description
+-- | -- | --
+step_ref (required) | identifier | The identity of the event or task that is described by this entry.This reference MUST be included as an activity_ref within the parent array of activity-entry objects. Within this array there MUST not be any cyclical references.
+condition_type (required) | activity-condition-enum | If the referenced step required the current one to be successful. If it is optional, or if it is unknown.
+transition_type (required) | activity-transition-enum | What state the referenced step depends on. If it is performed upon success, failure, simple completion, or if it is unknown.
+
+This is too complicated and could be implemented like in a the Conditional Step of CACAO.
+
+## Suggestions
+
+We want to propose the following approach:
+* we keep the incident core as it is
+* we remove the activity objects
+* instead we "borrow" the CACAO workflow step:
+  * use a type = incident-step-type (or similar to mimick the CACAO approach)
+  * merge the Task type and the Activity and Activity Sequence into effectively one object
+  * remove the delay, timeout, step_variables, owner and step_extensions
+  * include the properties we care about like start_time and end_time
+  * introduce the same vocabulary: start, end, single, playbook, parallel, if-condition, while-condition, switch-condition (maybe we take out the while-condition and switch-condition for now)
+  * the playbook step will work nicely because it operates the exact same function
+  * state change object: I believe this should be linked to a command-type step in CACAO playbook to resolve the fuzzy semantic explained before, for example a an OpenC2 step will be the initial_ref and the result_ref will be a DDOS prevention impact etc
+
+
+
+
+
+Here's some suggestions:
 
 
