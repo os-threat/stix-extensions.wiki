@@ -118,12 +118,6 @@ We want to propose the following approach:
   * include the properties we care about like start_time and end_time
   * introduce the same vocabulary: start, end, single, playbook, parallel, if-condition, while-condition, switch-condition (maybe we take out the while-condition and switch-condition for now)
   * the playbook step will work nicely because it operates the exact same function
-  * state change object: I believe this should be linked to a command-type step in CACAO playbook to resolve the fuzzy semantic explained before, for example a an OpenC2 step will be the initial_ref and the result_ref will be a DDOS prevention impact etc
-
-
-
-
-
-Here's some suggestions:
+  * state change object: I believe this should be linked to a command-type step in CACAO playbook to resolve the fuzzy semantic explained before, for example a an OpenC2 step will be the initial_ref and the result_ref will be a DDOS prevention impact etc...
 
 
