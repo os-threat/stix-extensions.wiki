@@ -36,12 +36,16 @@ An Event is an SDO with the following additional properties:
 - **subevents** - (list of type activity-entry) - list of events tied to this event
 
 ### 2.2.3 Issues with US DoD Model
-nil
+The model is fine, the only issues are that it:
+1. Shares the same connection to the Incident as the tasks, which is not ideal
+2. Can use a simplified sequence model (appropraite for events) based on lists, but does not contain a sequence number, which is needed as TypeDB  maintains lits through polymophism and does not retain the order of the list.
 
 ### 2.2.4 OS-Threat Model
 The OS-Threat Model will adopt the US DoD model with only three changes. The **subevents** property will be converted into a list of event identifiers. We will also add a property **event_seq** (integer) to capture the sequene of events, and not record the event sequence using the US DoD approach. So:
 - **event_seq** - (integer) - the sequence of the event
 - **subevents** - (list of identitfier) - list of events tied to this event
+
+We will also change the way it attaches to the Incident model, but this is described in Section 2.8.
 
 ## 2.3 Incident Detection Category
 
@@ -54,8 +58,17 @@ Detection methods are described as a single property on the Incident model:
 
 
 ### 2.3.3 Issues with US DoD Model
+There is insufficient detail contained on the detection methods, since the vocabulary is very high-level (e.g. automated-tool, human-review etc.). For an alert management triage tool, one is more likely to get automated alerts, and in which case one also needs to know:
+- the name of the system it was detected in
+- the name of the rule that detected it
+
+Finally, it does not make sense to have the detection methods as a property of the Incident, since it is a property of the Event. The Event is the thing that is detected, and the Incident is the thing that is created as a result of the Event. So the detection methods should be a property of the Event, not the Incident. Particularly as one can have multiple Events in an Incident, and each Event may have a different detection method.
 
 ### 2.3.4 OS-Threat Model
+For the OS-Threat Model we add the detection methods as a property of the Event, and add the following properties:
+- **detection_methods** - (list of detection-methods-ov) - the list of strings containing what was used to detect the incident
+- **detection_system** - (string) - the name of the system that detected the event
+- **detection_rule** - (string) - the name of the rule that detected the event
 
 ## 2.4 Incident Impact Category
 ### 2.4.1 Definition from Derivation
@@ -92,12 +105,25 @@ The OS-Threat Model will adopt the US DoD model with no changes.
 
 
 ### US DoD Model
-An Event is an SDO with the following additional properties:
+The Incident SDO has the following identifiable labels:
+- **determination** - (incident-determination-enum) - A high level determination on the outcome of this incident. 
+- **investigation_status** - (incident-investigation-ov) - The current status of the incident investigation.
+- **criticality** - (integer) - The criticality of this impact between 0 to 100.
+- **impacted_entity_counts** - (entity-count) - An optional listing of the entity types that were impacted by the incident, and how many of each type were affected.
+- **incident_types** - (list of event-type-ov) - specifies the type of incident that occurred, if applicable.
+- **recoverability** - (recoverability-enum) - recoverability of this particular Incident with respect to feasibility and required time and resources.
+- **scores** - (list of type incident-score) - list of scores from various automated or manual mechanisms along with optional descriptions.
 - 
 ### 2.3.3 Issues with US DoD Model
+The US DoD model is fairly comprehensive, but there are a few additional labels that would  be useful, including:
+- Malicious (boolean) - whether the incident is malicious or not (regardless of whether it was blocked or not)
+- Blocked (boolean) - whether the incident was blocked or not
 
 
 ### OS-Threat Model
+The OS-Threat Model will adopt the US DoD model with the following changes:
+- **malicious** - (boolean) - whether the incident is malicious or not (regardless of whether it was blocked or not)
+- **blocked** - (boolean) - whether the incident was blocked or not
 
 ## 2.6 Incident Evidence Category
 ### 2.6.1 Definition from Derivation
