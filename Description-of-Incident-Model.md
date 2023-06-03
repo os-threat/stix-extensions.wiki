@@ -3,13 +3,14 @@
 ## 2.1 Overview
 With the derivation of the incident information categories in Section 1, we can now focus on exapanding the description of the icnident model. The aim of this section is to provide a detailed description of the incident model, including the incident information categories, the incident information elements, and the relationships between them. Once this is complete, the formal tabular description of objects, employed by the STIX Core Incident Extension, can be more sensibly applied in Section 3. In short, this is the intermediate description.
 
-To recap, there are 6 incident information categories:  
+To recap, there are 7 incident information categories:  
 1. Event
 2. Detection
 3. Impact
 4. Labels
 5. Evidence
 6. Tasks
+7. Notes
 
 These catagories are each described in more detail below, before the incident model is described.
 
@@ -147,6 +148,7 @@ We distinguish between observations collected by the original event alerting sys
 - **type** - (string) - must be set to evidence
 - **evidence_type** - (evidence-type-enum) - the type of evidence (Context, Enrichment, Blacklist, Hunt, Pattern)
 - **description** - (string) - a description of the evidence
+- **name** - (string) - a name for the evidence
 - **source** - (string) - the source of the evidence
 - **object_refs** (list of type identifier) - The SCO's or SRO's that are the subject of the evidence
 
@@ -167,18 +169,18 @@ OS-Threat is keen on capturing all three ose different types of task sequences i
 A Task is an SDO with the following additional properties:
 - **outcome** - (task-status-enum) - the current status
 - **type** - (string) - must be set to task
-- **changed_objects** - (list of type state-change) - the list of changes this event has caused
+- **changed_objects** - (list of type state-change) - the list of changes this task has caused
 - **task_type** - (task-type-ov.) - high level type for the task in order to enable aggregation and summaries
-- **description** - (string) - a description of the event
-- **end_time** - (timestamp) - the time the event ended
+- **description** - (string) - a description of the task
+- **end_time** - (timestamp) - the time the task ended
 - **end_time_fidelity** - (timestamp-fidelity-enum) - the fidelity of the end time
 - **error** - (string) - any failures or deviations that occurred in the task
 - **impacted_entity_counts** - (entity-count) - An optional listing of the entity types that were impacted by the incident, and how many of each type were affected.
-- **name** - (string) - the name of the event
+- **name** - (string) - the name of the task
 - **priority** - (integer) - The priority or importance of the task. This value MUST be between 0 to 100
-- **start_time** - (timestamp) - the time the event started
+- **start_time** - (timestamp) - the time the task started
 - **start_time_fidelity** - (timestamp-fidelity-enum) - the fidelity of the start time
-- **subevents** - (list of type activity-entry) - list of events tied to this event
+- **subtasks** - (list of type activity-entry) - list of tasks tied to this task
 
 Tasks are not stored natively on the Incident object, instead they are referenced in by Activities, which are held in a list. There are two types of Activity Objects. An Activity Entry Object and an Activity Sequence Object.
 
@@ -194,16 +196,49 @@ The Activitiy Sequence is a sub-object with the following additional properties:
 - **transition_type** - (activity-transition-enum) - What state the referenced step depends on. If it is performed upon success, failure, simple completion, or if it is unknown.
 
 ### 2.7.3 Issues with STIX Core Incident Extension Model
-Firstly, there is no value in having a different sequence approach to the CACAO automated workflow approach in their playbooks, since we may want to manual tasks into automated one in the future. Secondly, there are some useful variables for the task object that are on the CACAO object, including:
+Firstly, there is no value in having a different sequence approach to the CACAO automated workflow approach in their playbooks, since we may want to convert manual task sequences into automated one's in the future. Secondly, there are some useful variables for the task object that are on the CACAO object, including:
+- **owner** - (identifier) - the owner of the task, or the responsible party for this step
+- **external_references** - (list of type external-reference) - a list of external references for this task
+- **on_completion** - (identifier) - the next task to be performed after this one is completed 
+- **on_failure** - (identifier) - the next task to be performed after this one fails
+- **on_success** - (identifier) - the next task to be performed after this one succeeds
+- **commands** - (string) - the commands that were executed during this task
+- **target** - (string) - the target of the task
+
+The Stix Core Incident Extension Model's sub-object approach to tasks is also non-ideal, and the plan will be to adopt the CACAO approach. In general though, it is not expected that the input variables, or input/output arguments need to be included, although the commands are needed (for capturing mitigation steps), and the target will be a string, rather than an id.
+
+### 2.7.4 OS-Threat Model
+There are some big differences between CACAO's workflow steps and the Stic Core Incident Extension Model's tasks. The CACAO's workflow steps are not designed for an existence independently from the playbook, and so they are not SDO's. They do not have an id field, and instead the id operates as a key on the dict they are contained within. Secondly their type field operates differently, and operates more like the task_type field in the Stix Core Incident Extension Model, rather than the traditional Stix type field.
+
+In addition, the CACAO workflow tasks have variables, input/output arguments, and branching (if. while, switch) based on the value of these parameters. Manual tasks do not need parameters or branching, since the decisions are all manual. Howeever, manual tasks may still have commands to be executed (e.g. mitigation), and a target to be executed againast, although both are strings, rather than objects. Further, tasks may occur in parallel, as well as in sequence, and so the task model needs to be able to capture this.
+
+In short, a hybrid model will be adopted, a mixture of the Stix Core Incident Extension model, and the CACAO model. However, the tasks will be stored in list to ensure that no new machinery needs to be designed to process it (e.g. a dict with id's as keys).
+
+The OS-Threat Task is an SDO with the following additional properties:
+- **outcome** - (task-status-enum) - the current status
+- **type** - (string) - must be set to task
+- **changed_objects** - (list of type state-change) - the list of changes this task has caused
+- **task_type** - (task-type-ov.) - high level type for the task in order to enable aggregation and summaries
+- **description** - (string) - a description of the task
+- **end_time** - (timestamp) - the time the task ended
+- **end_time_fidelity** - (timestamp-fidelity-enum) - the fidelity of the end time
+- **error** - (string) - any failures or deviations that occurred in the task
+- **impacted_entity_counts** - (entity-count) - An optional listing of the entity types that were impacted by the incident, and how many of each type were affected.
+- **name** - (string) - the name of the task
+- **priority** - (integer) - The priority or importance of the task. This value MUST be between 0 to 100
+- **start_time** - (timestamp) - the time the task started
+- **start_time_fidelity** - (timestamp-fidelity-enum) - the fidelity of the start time
 - **owner** - (identifier) - the owner of the task, or the responsible party for this step
 - **external_references** - (list of type external-reference) - a list of external references for this task
 - **on_completion** - (identifier) - the next task to be performed after this one is completed 
 - **on_failure** - (identifier) - the next task to be performed after this one fails
 - **on_success** - (identifier) - the next task to be performed after this one succeeds
 
-The Stix Core Incident Extension Model's sub-object approach to tasks is also non-ideal, and the plan will be to adopt the CACAO approach. In general though, it is not expected that the input variables, or input/output arguments need to be included, although the commands are needed (for capturing mitigation steps), and the target will be a string, rather than an id.
-
-### 2.7.4 OS-Threat Model
+There are four types of tasks:
+- *start_task* - standard properties
+- *end_task* - standrad properties
+- *single* - standard properties add *command* and *target*
+- *parallel* - standard properties add *next_steps* (list of identifiers) ) 
 
 ## 2.8 Incident Notes Category
 ### 2.8.1 Definition from Derivation
@@ -221,12 +256,30 @@ OS-Threat will collect all of the Notes in an Incident on a proeprty in the Inci
 ## 2.9 Incident Model - Assembling the Categories
 
 ### 2.9.1 Definition from Derivation
-
+Incidents are an SDO with 7 incident information categories:  
+1. Event
+2. Detection
+3. Impact
+4. Labels
+5. Evidence
+6. Tasks
+7. Notes
 
 
 ### 2.9.2 STIX Core Incident Extension Model
-An Event is an SDO with the following additional properties:
-- 
+An Incident is an SDO with the following additional properties:
+- **determination** - (incident-determination-enum) - high level determination on the outcome of this incident.
+- **extension_type** - (string) - value of this property MUST be property-extension
+- **investigation_status** - (incident-investigation-ov) - the list of changes this task has caused
+- **activities** - (list of type activity-entry) - A list of activities tied to this incident. Each activity-entry MUST reference either a Task or Event
+- **criticality** - (integer) - The criticality of the incident. This value MUST be between 0 to 100
+- **detection_methods** - (list of type detection-methods-ov) - A list of strings containing what was used to detect the activity, e.g., commercial tool names, techniques associated with proprietary solutions, human review, external sources, or other methods.
+- **impact_refs** - (list of type identifier) - A list of impacts of this incident. It MUST contain references to one or more Impact objects
+- **impacted_entity_counts** - (entity-count) - An optional listing of the entity types that were impacted by the incident, and how many of each type were affected.
+- **incident_types** - (list of type event-type-ov) - that specifies the type of incident that occurred, if applicable.
+- **recoverability** - (recoverability-enum) - The recoverability of this particular Incident with respect to feasibility and required time and resources.
+- **scores** - (list of type incident-score) - A list of scores from various automated or manual mechanisms along with optional descriptions
+
 ### 2.9.3 Issues with STIX Core Incident Extension Model
 
 
