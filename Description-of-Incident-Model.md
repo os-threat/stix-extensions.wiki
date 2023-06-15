@@ -309,7 +309,6 @@ The OS-Threat Incident is an SDO with the following additional properties:
 - **blocked** - (boolean) - whether the incident was blocked or not
 - **criticality** - (integer) - The criticality of the incident. This value MUST be between 0 to 100
 - **impacted_entity_counts** - (entity-count) - An optional listing of the entity types that were impacted by the incident, and how many of each type were affected.
-- **incident_types** - (list of type event-type-ov) - that specifies the type of incident that occurred, if applicable.
 - **recoverability** - (recoverability-enum) - The recoverability of this particular Incident with respect to feasibility and required time and resources.
 - **scores** - (list of type incident-score) - A list of scores from various automated or manual mechanisms along with optional descriptions
 
