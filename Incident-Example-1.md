@@ -1,5 +1,7 @@
 # Incident phases
 
+# 3. Example of incident triggered by human
+
 ### Detection
 Triggering event: A user reports a suspicious email -the observation - that he has received to his SOC team.
 
