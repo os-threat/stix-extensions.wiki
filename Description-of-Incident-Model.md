@@ -221,11 +221,32 @@ In addition, the CACAO workflow tasks have variables, input/output arguments, an
 
 In short, a hybrid model will be adopted, a mixture of the Stix Core Incident Extension model, and the CACAO model. However, the tasks will be stored in list to ensure that no new machinery needs to be designed to process it (e.g. a dict with id's as keys).
 
-The OS-Threat Task is an SDO with the following additional properties:
+There are four types of task steps:
+- *start_step* - standard properties
+- *end_step* - standrad properties
+- *single_step* - standard properties add *command* and *target*
+- *parallel_step* - standard properties add *next_steps* (list of identifiers) ) 
+
+#### 2.7.4.1 OS-Threat Model - Start Step
+The OS-Threat Start Step Task is an SDO with the following additional properties:
+- **type** - (string) - must be set to task
+- **step_type** - (enum) - must be "start_step"
+- **on_completion** - (identifier) - the next task to be performed after this one is completed 
+
+
+#### 2.7.4.2 OS-Threat Model - End Step
+The OS-Threat End Step Task is an SDO with the following additional properties:
+- **type** - (string) - must be set to task
+- **step_type** - (enum) - must be "end_step"
+
+
+#### 2.7.4.3 OS-Threat Model - Single Step
+The OS-Threat Single Step Task is an SDO with the following additional properties:
 - **outcome** - (task-status-enum) - the current status
 - **type** - (string) - must be set to task
 - **changed_objects** - (list of type state-change) - the list of changes this task has caused
 - **task_type** - (task-type-ov.) - high level type for the task in order to enable aggregation and summaries
+- **step_type** - (enum) - must be "single_step"
 - **description** - (string) - a description of the task
 - **end_time** - (timestamp) - the time the task ended
 - **end_time_fidelity** - (timestamp-fidelity-enum) - the fidelity of the end time
@@ -241,11 +262,13 @@ The OS-Threat Task is an SDO with the following additional properties:
 - **on_failure** - (identifier) - the next task to be performed after this one fails
 - **on_success** - (identifier) - the next task to be performed after this one succeeds
 
-There are four types of tasks:
-- *start_task* - standard properties
-- *end_task* - standrad properties
-- *single* - standard properties add *command* and *target*
-- *parallel* - standard properties add *next_steps* (list of identifiers) ) 
+
+#### 2.7.4.4 OS-Threat Model - Parllel Step
+The OS-Threat End Step Task is an SDO with the following additional properties:
+- **type** - (string) - must be set to task
+- **step_type** - (enum) - must be "parallel_step"
+- **next_steps** - (identifier) - the next task to be performed after this one is completed 
+
 
 ## 2.8 Incident Notes Category
 ### 2.8.1 Definition of Notes from Derivation
